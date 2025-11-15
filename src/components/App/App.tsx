@@ -47,12 +47,6 @@ function App() {
         }}
       />
 
-      {isLoading && <Loader />}
-      {isError && <ErrorMessage />}
-      {!isLoading && !isError && (
-        <MovieGrid movies={movies} onSelect={setSelectedMovie} />
-      )}
-
       {totalPages > 1 && (
         <ReactPaginate
           pageCount={totalPages}
@@ -65,6 +59,12 @@ function App() {
           nextLabel="→"
           previousLabel="←"
         />
+      )}
+
+      {isLoading && <Loader />}
+      {isError && <ErrorMessage />}
+      {!isLoading && !isError && (
+        <MovieGrid movies={movies} onSelect={setSelectedMovie} />
       )}
 
       {selectedMovie && (
